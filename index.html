@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sarvadyna Insights — Investment & Wealth Advisory</title>
+<meta name="description" content="Sarvadyna Insights — authorized investment associate offering guidance on stocks, mutual funds, ETFs, IPOs and loans. Personalised, research-backed advisory to help you invest with confidence." />
+
+<!--
+  ============================================================
+  SARVADYNA INSIGHTS — LANDING PAGE
+  Quick setup (edit the values in the CONFIG block in <script> below):
+    1. FORMSPREE_ENDPOINT  -> paste your Formspree form URL (https://formspree.io/f/xxxxxx)
+                              Get one free at https://formspree.io (sign up, create a form).
+    2. CONTACT_EMAIL       -> your email (used as fallback + shown in footer)
+    3. CONTACT_PHONE       -> your phone number
+    4. Replace [Your Name], address and social links marked with TODO.
+  Until Formspree is configured, the form gracefully falls back to the visitor's email app.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --navy-900:#0a1b35;
+    --navy-800:#0b2545;
+    --navy-700:#13315c;
+    --navy-600:#1c4587;
+    --gold-500:#c9a227;
+    --gold-400:#d4af37;
+    --gold-300:#e8c766;
+    --ink:#16203a;
+    --muted:#5a6478;
+    --line:#e6eaf1;
+    --bg:#ffffff;
+    --bg-soft:#f6f8fc;
+    --bg-navy-grad:linear-gradient(160deg,var(--navy-900) 0%,var(--navy-800) 55%,var(--navy-700) 100%);
+    --shadow-sm:0 2px 10px rgba(11,37,69,.06);
+    --shadow-md:0 14px 40px rgba(11,37,69,.12);
+    --radius:16px;
+    --maxw:1160px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand-name{font-family:'Playfair Display',Georgia,serif;line-height:1.15;color:var(--navy-800)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    display:inline-block;font-family:'Inter',sans-serif;font-weight:600;font-size:.78rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--gold-500);margin-bottom:14px;
+  }
+  .section{padding:92px 0}
+  .section-head{max-width:680px;margin:0 auto 56px;text-align:center}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:14px}
+  .section-head p{color:var(--muted);font-size:1.05rem}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.97rem;
+    padding:14px 26px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+  }
+  .btn-gold{background:linear-gradient(135deg,var(--gold-400),var(--gold-500));color:var(--navy-900);box-shadow:0 8px 22px rgba(201,162,39,.35)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(201,162,39,.45)}
+  .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+  .btn-navy{background:var(--navy-800);color:#fff}
+  .btn-navy:hover{background:var(--navy-700);transform:translateY(-2px)}
+
+  /* Header */
+  .site-header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);
+    backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:42px;height:42px;border-radius:11px;background:var(--bg-navy-grad);
+    display:grid;place-items:center;color:var(--gold-400);font-family:'Playfair Display',serif;
+    font-weight:800;font-size:1.25rem;box-shadow:var(--shadow-sm);
+  }
+  .brand-name{font-size:1.22rem;font-weight:700;letter-spacing:.2px}
+  .brand-sub{display:block;font-family:'Inter',sans-serif;font-size:.66rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:1px}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-weight:500;font-size:.95rem;color:var(--ink);position:relative}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--gold-400);transition:width .2s ease}
+  .nav-links a:not(.btn):hover::after{width:100%}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--navy-800);margin:5px 0;transition:.25s}
+
+  /* Hero */
+  .hero{position:relative;background:var(--bg-navy-grad);color:#fff;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(900px 420px at 85% -5%,rgba(201,162,39,.20),transparent 60%),
+               radial-gradient(700px 380px at 5% 110%,rgba(28,69,135,.45),transparent 60%);}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;padding-top:84px;padding-bottom:96px}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:800;letter-spacing:-.5px}
+  .hero h1 .accent{color:var(--gold-400)}
+  .hero p.lead{color:#cdd7e8;font-size:1.12rem;margin:20px 0 30px;max-width:540px}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:9px;background:rgba(201,162,39,.13);
+    border:1px solid rgba(201,162,39,.4);color:var(--gold-300);font-weight:600;font-size:.82rem;
+    padding:7px 15px;border-radius:999px;letter-spacing:.04em;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+  .hero-trust{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+  .hero-trust .t{display:flex;flex-direction:column}
+  .hero-trust .t b{font-family:'Playfair Display',serif;font-size:1.7rem;color:#fff}
+  .hero-trust .t span{font-size:.8rem;color:#9fb0cb;letter-spacing:.04em}
+
+  /* Hero card */
+  .hero-card{
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:26px;backdrop-filter:blur(6px);
+    box-shadow:0 30px 60px rgba(3,12,28,.45);
+  }
+  .hero-card h4{font-family:'Inter',sans-serif;color:#fff;font-size:.95rem;font-weight:600;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+  .hero-card h4 .pill{font-size:.68rem;background:rgba(74,222,128,.16);color:#86efac;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mini{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:13px;padding:14px}
+  .mini .ic{width:34px;height:34px;border-radius:9px;background:rgba(201,162,39,.16);display:grid;place-items:center;margin-bottom:9px;color:var(--gold-300)}
+  .mini b{display:block;color:#fff;font-size:.92rem;font-family:'Inter',sans-serif}
+  .mini span{font-size:.76rem;color:#9fb0cb}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  .about-grid .eyebrow{margin-bottom:10px}
+  .about h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin-bottom:18px}
+  .about p{color:var(--muted);margin-bottom:16px;font-size:1.04rem}
+  .checklist{list-style:none;display:grid;gap:14px;margin-top:8px}
+  .checklist li{display:flex;gap:13px;align-items:flex-start;font-weight:500;color:var(--ink)}
+  .checklist .ck{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(201,162,39,.15);color:var(--gold-500);display:grid;place-items:center;margin-top:1px}
+  .about-visual{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-sm)}
+  .quote{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--navy-800);line-height:1.4}
+  .quote .mark{color:var(--gold-400);font-size:2.4rem;line-height:0;vertical-align:-.35em;margin-right:6px}
+  .sign{margin-top:22px;display:flex;align-items:center;gap:13px;border-top:1px dashed var(--line);padding-top:20px}
+  .sign .av{width:46px;height:46px;border-radius:50%;background:var(--bg-navy-grad);color:var(--gold-300);display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:700}
+  .sign b{display:block;font-family:'Inter',sans-serif}
+  .sign span{font-size:.82rem;color:var(--muted)}
+
+  /* Services */
+  .services{background:var(--bg-soft)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;position:relative;overflow:hidden;
+  }
+  .card::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-400),var(--gold-500));transition:width .25s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent}
+  .card:hover::after{width:100%}
+  .card .icon{
+    width:56px;height:56px;border-radius:14px;background:var(--bg-navy-grad);color:var(--gold-300);
+    display:grid;place-items:center;margin-bottom:18px;box-shadow:var(--shadow-sm);
+  }
+  .card h3{font-size:1.22rem;margin-bottom:9px}
+  .card p{color:var(--muted);font-size:.96rem;margin-bottom:14px}
+  .card .tag{font-size:.78rem;font-weight:600;color:var(--gold-500);letter-spacing:.03em}
+  .card ul{list-style:none;display:grid;gap:7px;margin-bottom:4px}
+  .card ul li{font-size:.9rem;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .card ul li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-400);flex:none}
+
+  /* Why / stats */
+  .stats{background:var(--bg-navy-grad);color:#fff;text-align:center}
+  .stats .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .stat b{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.9rem);color:var(--gold-400);display:block}
+  .stat span{color:#bcc8de;font-size:.95rem;letter-spacing:.03em}
+  .stats .section-head h2{color:#fff}
+  .stats .section-head p{color:#bcc8de}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:start}
+  .contact-intro .eyebrow{margin-bottom:10px}
+  .contact-intro h2{font-size:clamp(1.8rem,3.2vw,2.4rem);margin-bottom:14px}
+  .contact-intro p{color:var(--muted);margin-bottom:26px;font-size:1.04rem}
+  .contact-list{list-style:none;display:grid;gap:18px}
+  .contact-list li{display:flex;gap:14px;align-items:flex-start}
+  .contact-list .ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(201,162,39,.13);color:var(--gold-500);display:grid;place-items:center}
+  .contact-list b{display:block;font-size:.95rem}
+  .contact-list span,.contact-list a{color:var(--muted);font-size:.95rem}
+  .contact-list a:hover{color:var(--gold-500)}
+
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow-md)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.86rem;font-weight:600;margin-bottom:7px;color:var(--ink)}
+  .field label .req{color:#d4564f}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:11px;font:inherit;
+    font-size:.95rem;color:var(--ink);background:#fff;transition:border-color .18s ease,box-shadow .18s ease;
+  }
+  .field textarea{resize:vertical;min-height:118px}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold-400);box-shadow:0 0 0 3px rgba(201,162,39,.16)}
+  .field .err{display:none;color:#d4564f;font-size:.8rem;margin-top:5px}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#d4564f}
+  .field.invalid .err{display:block}
+  .form-card .btn-gold{width:100%;justify-content:center;margin-top:6px}
+  .form-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:14px}
+  .form-status{display:none;border-radius:13px;padding:16px 18px;margin-bottom:18px;font-size:.92rem;font-weight:500}
+  .form-status.show{display:block}
+  .form-status.ok{background:#eafaf0;color:#1b7a43;border:1px solid #bfe8cf}
+  .form-status.bad{background:#fdeceb;color:#b23a33;border:1px solid #f6cdca}
+
+  /* Footer */
+  .footer{background:var(--navy-900);color:#c6d2e6;padding:64px 0 30px}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:42px}
+  .footer .brand-name{color:#fff}
+  .footer .brand-sub{color:#8aa0c2}
+  .footer p{color:#9fb0cb;font-size:.92rem;margin-top:14px;max-width:330px}
+  .footer h5{color:#fff;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600}
+  .footer ul{list-style:none;display:grid;gap:10px}
+  .footer ul a{color:#9fb0cb;font-size:.93rem}
+  .footer ul a:hover{color:var(--gold-300)}
+  .socials{display:flex;gap:12px;margin-top:18px}
+  .socials a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);display:grid;place-items:center;color:#c6d2e6;transition:.2s}
+  .socials a:hover{background:var(--gold-500);color:var(--navy-900)}
+  .disclaimer{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;font-size:.78rem;color:#8090ac;line-height:1.7}
+  .disclaimer b{color:#aebbd2}
+  .copyright{margin-top:18px;font-size:.82rem;color:#7e8db0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:960px){
+    .hero .wrap,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr 1fr}
+    .stats .grid-4{grid-template-columns:1fr 1fr}
+    .hero-card{order:-1}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    .section{padding:64px 0}
+    .nav-links{
+      position:absolute;top:74px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;
+      gap:0;padding:8px 18px 18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);
+      display:none;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line)}
+    .nav-links a.btn{margin-top:12px;justify-content:center;border-bottom:0}
+    .nav-toggle{display:block}
+    .grid-3{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .hero-trust{gap:20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Sarvadyna Insights home">
+      <span class="brand-mark">S</span>
+      <span>
+        <span class="brand-name">Sarvadyna Insights</span>
+        <span class="brand-sub">Investment &amp; Wealth Advisory</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact" class="btn btn-gold">Connect With Us</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-copy reveal">
+      <span class="hero-badge">● Authorized Investment Associate</span>
+      <h1 style="margin-top:18px">Invest with clarity.<br><span class="accent">Grow with confidence.</span></h1>
+      <p class="lead">I help individuals and families make informed investment decisions across stocks, mutual funds, ETFs, IPOs and loans — with research-backed guidance tailored to your goals and risk appetite.</p>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-gold">Explore Services →</a>
+        <a href="#contact" class="btn btn-ghost">Connect With Us</a>
+      </div>
+      <div class="hero-trust">
+        <div class="t"><b>10+</b><span>Years in markets</span></div>
+        <div class="t"><b>500+</b><span>Clients guided</span></div>
+        <div class="t"><b>5★</b><span>Trusted advisory</span></div>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <h4>Your portfolio, simplified <span class="pill">● Personalised</span></h4>
+      <div class="mini-grid">
+        <div class="mini">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6h-6"/></svg></div>
+          <b>Stocks &amp; Equity</b><span>Research-led picks</span>
+        </div>
+        <div class="mini">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M5 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10"/></svg></div>
+          <b>Mutual Funds</b><span>SIP &amp; lump-sum</span>
+        </div>
+        <div class="mini">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <b>IPO Access</b><span>Apply &amp; track</span>
+        </div>
+        <div class="mini">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div>
+          <b>Loans</b><span>Right-fit funding</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">What I Do</span>
+      <h2>A trusted partner for every investment decision</h2>
+      <p>As an authorized investment associate, I act as your single point of contact across the financial markets — guiding you through stocks, mutual funds, ETFs, IPOs and loan products. My role is to translate complex market information into clear, actionable advice that fits your personal financial goals.</p>
+      <p>From building your first SIP to structuring a diversified portfolio or applying for an upcoming IPO, I provide hands-on support, transparent communication, and ongoing reviews so your money always stays aligned with your objectives.</p>
+      <ul class="checklist">
+        <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Goal-based, research-backed recommendations</li>
+        <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Transparent guidance — no jargon, no pressure</li>
+        <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Regular portfolio reviews &amp; rebalancing support</li>
+      </ul>
+    </div>
+    <div class="about-visual reveal">
+      <p class="quote"><span class="mark">“</span>Successful investing isn't about timing the market — it's about a clear plan, the right products, and a partner who keeps you on track.</p>
+      <div class="sign">
+        <span class="av">S</span>
+        <span>
+          <b>[Your Name]</b>
+          <span>Authorized Associate, Sarvadyna Insights</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>Investment guidance, end to end</h2>
+      <p>Specialised, paid advisory inputs across the products that matter most to your wealth journey.</p>
+    </div>
+    <div class="grid-3">
+
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6h-6"/></svg></div>
+        <span class="tag">EQUITY</span>
+        <h3>Stocks &amp; Equity Advisory</h3>
+        <p>Research-led stock ideas and equity strategies built around your risk profile and horizon.</p>
+        <ul>
+          <li>Buy / hold / exit guidance</li>
+          <li>Sector &amp; thematic insights</li>
+          <li>Entry &amp; target planning</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M5 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10"/></svg></div>
+        <span class="tag">FUNDS</span>
+        <h3>Mutual Funds</h3>
+        <p>Curated fund selection and disciplined SIPs to compound your wealth steadily over time.</p>
+        <ul>
+          <li>Goal-based fund mapping</li>
+          <li>SIP &amp; lump-sum planning</li>
+          <li>Tax-efficient (ELSS) options</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <span class="tag">ETF</span>
+        <h3>ETFs</h3>
+        <p>Low-cost, diversified exchange-traded funds to build a strong, passive core for your portfolio.</p>
+        <ul>
+          <li>Index &amp; gold ETFs</li>
+          <li>Cost-efficient diversification</li>
+          <li>Core-satellite strategy</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <span class="tag">IPO</span>
+        <h3>IPO Services</h3>
+        <p>Stay ahead of new listings with guidance on applications, allotment and listing strategy.</p>
+        <ul>
+          <li>Upcoming IPO insights</li>
+          <li>Application &amp; ASBA support</li>
+          <li>Listing-day strategy</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <span class="tag">CREDIT</span>
+        <h3>Loans</h3>
+        <p>Right-fit loan facilitation — so you fund your goals without overextending your finances.</p>
+        <ul>
+          <li>Home, personal &amp; business loans</li>
+          <li>Rate &amp; eligibility comparison</li>
+          <li>Documentation guidance</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-7M20 16v-3"/></svg></div>
+        <span class="tag">PLANNING</span>
+        <h3>Portfolio Review &amp; Planning</h3>
+        <p>A holistic look at your investments with periodic reviews to keep everything on track.</p>
+        <ul>
+          <li>Portfolio health check</li>
+          <li>Asset allocation &amp; rebalancing</li>
+          <li>Goal &amp; risk alignment</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS / WHY ============ -->
+<section class="section stats" id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="color:var(--gold-300)">Why Sarvadyna Insights</span>
+      <h2>Advice you can trust, results you can track</h2>
+      <p>Built on transparency, research and a genuine commitment to your financial wellbeing.</p>
+    </div>
+    <div class="grid-4">
+      <div class="stat reveal"><b data-count="10" data-suffix="+">0</b><span>Years of market experience</span></div>
+      <div class="stat reveal"><b data-count="500" data-suffix="+">0</b><span>Investors guided</span></div>
+      <div class="stat reveal"><b data-count="6">0</b><span>Investment product lines</span></div>
+      <div class="stat reveal"><b data-count="98" data-suffix="%">0</b><span>Clients who refer us</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-intro reveal">
+      <span class="eyebrow">Connect With Us</span>
+      <h2>Let's plan your next investment, together</h2>
+      <p>Have a question, a goal in mind, or just want a second opinion on your portfolio? Drop a message below — I'd love to understand where you are and help you take the next confident step.</p>
+      <ul class="contact-list">
+        <li>
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg></span>
+          <span><b>Email</b><a href="mailto:hello@sarvadynainsights.com" id="emailLink">hello@sarvadynainsights.com</a></span>
+        </li>
+        <li>
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <span><b>Phone / WhatsApp</b><a href="tel:+910000000000" id="phoneLink">+91 00000 00000</a></span>
+        </li>
+        <li>
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><b>Office</b><span>[Your city / office address]</span></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="form-card reveal">
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Full name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" />
+            <span class="err">Please enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile" autocomplete="tel" />
+            <span class="err">Please enter a valid phone number.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          <span class="err">Please enter a valid email address.</span>
+        </div>
+        <div class="field">
+          <label for="service">I'm interested in</label>
+          <select id="service" name="service">
+            <option value="">Select a service…</option>
+            <option>Stocks &amp; Equity Advisory</option>
+            <option>Mutual Funds</option>
+            <option>ETFs</option>
+            <option>IPO Services</option>
+            <option>Loans</option>
+            <option>Portfolio Review &amp; Planning</option>
+            <option>Not sure yet — need guidance</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Your message <span class="req">*</span></label>
+          <textarea id="message" name="message" placeholder="Tell me a little about your goals or question…"></textarea>
+          <span class="err">Please add a short message.</span>
+        </div>
+        <button type="submit" class="btn btn-gold" id="submitBtn">Send Message →</button>
+        <p class="form-note">Your details are private and used only to respond to your enquiry.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>
+            <span class="brand-name">Sarvadyna Insights</span>
+            <span class="brand-sub">Investment &amp; Wealth Advisory</span>
+          </span>
+        </div>
+        <p>Personalised, research-backed investment guidance across stocks, mutual funds, ETFs, IPOs and loans — helping you invest with clarity and confidence.</p>
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM0 8h5v16H0zM8 8h4.8v2.2h.07c.67-1.2 2.3-2.5 4.73-2.5 5.06 0 6 3.3 6 7.6V24h-5v-7.1c0-1.7 0-3.9-2.4-3.9s-2.7 1.85-2.7 3.78V24H8z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.9.9-2.7-.2-.3A8 8 0 1 1 12 20zm4.4-5.6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A3 3 0 0 0 6.7 10c0 1.8 1.3 3.5 1.5 3.7s2.6 4 6.3 5.3c2.3.8 2.3.5 2.7.5s1.4-.6 1.6-1.1.2-1 .1-1.1z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#contact">Connect</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Stocks &amp; Equity</a></li>
+          <li><a href="#services">Mutual Funds &amp; ETFs</a></li>
+          <li><a href="#services">IPO Services</a></li>
+          <li><a href="#services">Loans</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <b>Disclaimer:</b> Investments in securities, mutual funds, ETFs and IPOs are subject to market risks. Read all scheme-related and offer documents carefully before investing. Past performance is not indicative of future returns. The information on this website is for general educational purposes only and does not constitute investment, legal or tax advice or a solicitation to buy or sell any security. Loan products are subject to lender eligibility and approval. Please consult your advisor and assess your own risk profile before making financial decisions. <b>Sarvadyna Insights</b> and its associate act in an advisory / facilitation capacity only.
+    </div>
+    <div class="copyright">
+      <span>© <span id="year">2026</span> Sarvadyna Insights. All rights reserved.</span>
+      <span>Crafted for confident investing.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ====================== CONFIG — EDIT THESE ====================== */
+  const CONFIG = {
+    // 1) Paste your Formspree endpoint here, e.g. "https://formspree.io/f/abcdwxyz"
+    FORMSPREE_ENDPOINT: "https://formspree.io/f/YOUR_FORM_ID",
+    // 2) Your contact email (used as fallback if Formspree isn't set, and shown on the page)
+    CONTACT_EMAIL: "hello@sarvadynainsights.com",
+    // 3) Your phone number (digits only for the dial link is fine)
+    CONTACT_PHONE: "+91 00000 00000"
+  };
+  /* ================================================================ */
+
+  // Reflect contact details into the page
+  (function syncContact(){
+    var mail = CONFIG.CONTACT_EMAIL, tel = CONFIG.CONTACT_PHONE;
+    var el = document.getElementById('emailLink'); if(el){el.textContent=mail; el.href='mailto:'+mail;}
+    var pl = document.getElementById('phoneLink'); if(pl){pl.textContent=tel; pl.href='tel:'+tel.replace(/[^+\d]/g,'');}
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+
+  // Mobile nav
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Animated stat counters
+  const counters = document.querySelectorAll('[data-count]');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(!e.isIntersecting) return;
+      const el = e.target, target = +el.dataset.count, suffix = el.dataset.suffix || '';
+      let cur = 0; const step = Math.max(1, Math.round(target/60));
+      const t = setInterval(() => {
+        cur += step;
+        if(cur >= target){ cur = target; clearInterval(t); }
+        el.textContent = cur + suffix;
+      }, 24);
+      cio.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => cio.observe(c));
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  const statusBox = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function setError(id, on){ document.getElementById(id).closest('.field').classList.toggle('invalid', on); }
+  function showStatus(type, msg){
+    statusBox.className = 'form-status show ' + type;
+    statusBox.textContent = msg;
+  }
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    statusBox.className = 'form-status';
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const phoneOk = /^[+\d][\d\s-]{7,}$/.test(phone);
+
+    setError('name', !name);
+    setError('email', !emailOk);
+    setError('phone', !phoneOk);
+    setError('message', !message);
+
+    if(!name || !emailOk || !phoneOk || !message){
+      showStatus('bad', 'Please fix the highlighted fields and try again.');
+      return;
+    }
+
+    const data = new FormData(form);
+
+    // Fallback: if Formspree isn't configured yet, open the visitor's email app.
+    if(CONFIG.FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')){
+      const subject = encodeURIComponent('New enquiry from ' + name + ' — Sarvadyna Insights');
+      const body = encodeURIComponent(
+        'Name: ' + name + '\nEmail: ' + email + '\nPhone: ' + phone +
+        '\nService: ' + (document.getElementById('service').value || '—') +
+        '\n\nMessage:\n' + message
+      );
+      window.location.href = 'mailto:' + CONFIG.CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
+      showStatus('ok', 'Opening your email app… If nothing happens, email us directly at ' + CONFIG.CONTACT_EMAIL + '.');
+      return;
+    }
+
+    // Submit to Formspree
+    submitBtn.disabled = true;
+    const original = submitBtn.textContent;
+    submitBtn.textContent = 'Sending…';
+    try{
+      const res = await fetch(CONFIG.FORMSPREE_ENDPOINT, {
+        method: 'POST', body: data, headers: { 'Accept': 'application/json' }
+      });
+      if(res.ok){
+        form.reset();
+        showStatus('ok', 'Thank you, ' + name + '! Your message has been sent. I\'ll get back to you shortly.');
+      } else {
+        const j = await res.json().catch(() => ({}));
+        showStatus('bad', (j.errors && j.errors[0] && j.errors[0].message) || 'Something went wrong. Please try again or email us directly.');
+      }
+    }catch(err){
+      showStatus('bad', 'Network error — please try again, or email us at ' + CONFIG.CONTACT_EMAIL + '.');
+    }finally{
+      submitBtn.disabled = false;
+      submitBtn.textContent = original;
+    }
+  });
+
+  // Clear field error as the user types
+  ['name','email','phone','message'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => setError(id, false));
+  });
+</script>
+</body>
+</html>
